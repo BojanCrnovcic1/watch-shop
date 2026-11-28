@@ -1,0 +1,285 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+/* ==========================================
+   ORVÉN — BUTTON COMPONENT
+========================================== */
+
+.button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-3;
+
+  min-height: 44px;
+  padding: $spacing-3 $spacing-6;
+
+  border: 1px solid transparent;
+  border-radius: $radius-none;
+
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+  -webkit-user-select: none; /* Safari 3+ */
+  -moz-user-select: none; /* Firefox 2+ */
+  -ms-user-select: none; /* IE 10+ / Edge */
+  user-select: none;
+
+  transition:
+    color $transition-base,
+    background-color $transition-base,
+    border-color $transition-base,
+    opacity $transition-base;
+
+  /* ==========================================
+     STATES
+  ========================================== */
+
+  &:focus-visible {
+    outline: 1px solid $color-gold-light;
+    outline-offset: 4px;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* ==========================================
+     CONTENT
+  ========================================== */
+
+  &__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  /* ==========================================
+     ICONS
+  ========================================== */
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+
+    &--left,
+    &--right {
+      line-height: 0;
+    }
+  }
+
+  /* ==========================================
+     LOADING
+  ========================================== */
+
+  &--loading {
+    cursor: wait;
+  }
+
+  &__loader {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    border: 1px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+
+    animation: button-spin 0.7s linear infinite;
+  }
+
+  /* ==========================================
+     VARIANT — PRIMARY
+     Transparent base with gold border and text,
+     fills with solid gold on hover.
+  ========================================== */
+
+  &--primary {
+    color: $color-gold;
+    background-color: transparent;
+    border-color: $color-gold;
+
+    &:hover:not(:disabled) {
+      color: $color-bg-dark;
+      background-color: $color-gold;
+      border-color: $color-gold;
+    }
+  }
+
+  /* ==========================================
+     VARIANT — SECONDARY
+     Gold outline
+  ========================================== */
+
+  &--secondary {
+    color: $color-gold-light;
+    background-color: transparent;
+    border-color: $color-border-gold;
+
+    &:hover:not(:disabled) {
+      color: $color-gold-light;
+      background-color: rgba($color-gold, 0.08);
+      border-color: $color-gold;
+    }
+  }
+
+  /* ==========================================
+     VARIANT — DARK
+     Black solid
+  ========================================== */
+
+  &--dark {
+    color: $color-text-light;
+    background-color: $color-bg-dark;
+    border-color: $color-bg-dark;
+
+    &:hover:not(:disabled) {
+      background-color: $color-bg-elevated;
+      border-color: $color-bg-elevated;
+    }
+  }
+
+  /* ==========================================
+     VARIANT — LIGHT
+     Ivory solid
+  ========================================== */
+
+  &--light {
+    color: $color-text-dark;
+    background-color: $color-text-light;
+    border-color: $color-text-light;
+
+    &:hover:not(:disabled) {
+      background-color: $color-text-muted;
+      border-color: $color-text-muted;
+    }
+  }
+
+  /* ==========================================
+     VARIANT — GHOST
+     Transparent
+  ========================================== */
+
+  &--ghost {
+    color: $color-text-muted;
+    background-color: transparent;
+    border-color: transparent;
+
+    &:hover:not(:disabled) {
+      color: $color-gold-light;
+      background-color: rgba($color-gold, 0.05);
+    }
+  }
+
+  /* ==========================================
+     SIZE — SMALL
+  ========================================== */
+
+  &--sm {
+    min-height: 34px;
+    padding: $spacing-2 $spacing-4;
+
+    font-size: $font-size-xs;
+    letter-spacing: 0.05em;
+
+    .button__icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .button__loader {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  /* ==========================================
+     SIZE — MEDIUM
+  ========================================== */
+
+  &--md {
+    min-height: 44px;
+    padding: $spacing-3 $spacing-6;
+
+    font-size: $font-size-sm;
+  }
+
+  /* ==========================================
+     SIZE — LARGE
+  ========================================== */
+
+  &--lg {
+    min-height: 52px;
+    padding: $spacing-4 $spacing-8;
+
+    font-size: $font-size-base;
+    letter-spacing: 0.08em;
+
+    .button__icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .button__loader {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  /* ==========================================
+     FULL WIDTH
+  ========================================== */
+
+  &--full-width {
+    display: flex;
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   LOADING ANIMATION
+========================================== */
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@include respond-sm {
+  .button {
+    &--lg {
+      min-height: 48px;
+      padding-inline: $spacing-6;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>ORVÉN</title>
+
+  <!-- Outer watch bezel -->
+  <circle
+    cx="32"
+    cy="32"
+    r="28"
+    stroke="#C5AD7B"
+    stroke-width="1.5"
+  />
+
+  <!-- Inner dial -->
+  <circle
+    cx="32"
+    cy="32"
+    r="23"
+    stroke="#C5AD7B"
+    stroke-opacity="0.4"
+    stroke-width="0.7"
+  />
+
+  <!-- Hour markers -->
+  <g stroke="#C5AD7B" stroke-width="1.5">
+    <path d="M32 9V13"/>
+    <path d="M32 51V55"/>
+    <path d="M9 32H13"/>
+    <path d="M51 32H55"/>
+  </g>
+
+  <!-- Clock hands -->
+  <path
+    d="M32 32L32 19"
+    stroke="#C5AD7B"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M32 32L43 39"
+    stroke="#C5AD7B"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Center pivot -->
+  <circle
+    cx="32"
+    cy="32"
+    r="2.5"
+    fill="#C5AD7B"
+  />
+</svg>

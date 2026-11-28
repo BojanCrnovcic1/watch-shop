@@ -1,0 +1,170 @@
+/* ==========================================
+   CHRONOS — DESIGN TOKENS
+========================================== */
+
+/* ==============================
+   COLORS
+============================== */
+
+// Backgrounds
+$color-bg: #111111;
+$color-bg-dark: #090909;
+$color-bg-soft: #181818;
+$color-bg-elevated: #202020;
+$color-bg-card: #242424;
+$color-bg-hover: #2c2c2c;
+
+// Surfaces
+$color-surface: #1b1b1b;
+$color-surface-light: #262626;
+$color-surface-overlay: rgba(0, 0, 0, 0.72);
+
+// Text
+$color-text: #e8e5df;
+$color-text-light: #f5f2ec;
+$color-text-muted: #aaa59c;
+$color-text-subtle: #77736d;
+$color-text-dark: #111111;
+
+// Gold
+$color-gold: #b8a06a;
+$color-gold-light: #d3bd8b;
+$color-gold-dark: #8d784b;
+$color-gold-muted: #796b4c;
+
+// Gold RGB
+$color-gold-rgb: 184, 160, 106;
+
+// Borders
+$color-border: rgba(255, 255, 255, 0.08);
+$color-border-light: rgba(255, 255, 255, 0.14);
+$color-border-gold: rgba($color-gold, 0.35);
+
+// Status colors
+$color-success: #7f9d77;
+$color-error: #b46c65;
+$color-warning: #c3a56b;
+
+/* ==============================
+   TYPOGRAPHY
+============================== */
+
+// Font families
+$font-primary: "Montserrat", sans-serif;
+$font-secondary: "Cormorant Garamond", serif;
+$font-mono: "Courier New", monospace;
+
+// Font weights
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Font sizes
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.5rem; // 24px
+$font-size-2xl: 2rem; // 32px
+$font-size-3xl: 2.5rem; // 40px
+$font-size-4xl: 3rem; // 48px
+
+// Line heights
+$line-height-tight: 1.1;
+$line-height-snug: 1.4;
+$line-height-normal: 1.6;
+$line-height-relaxed: 1.8;
+
+/* ==============================
+   SPACING
+============================== */
+
+$spacing-1: 0.25rem; // 4px
+$spacing-2: 0.5rem; // 8px
+$spacing-3: 0.75rem; // 12px
+$spacing-4: 1rem; // 16px
+$spacing-5: 1.25rem; // 20px
+$spacing-6: 1.5rem; // 24px
+$spacing-8: 2rem; // 32px
+$spacing-10: 2.5rem; // 40px
+$spacing-12: 3rem; // 48px
+$spacing-16: 4rem; // 64px
+$spacing-20: 5rem; // 80px
+$spacing-24: 6rem; // 96px
+
+/* ==============================
+   LAYOUT
+============================== */
+
+// Container
+$container-width: 1440px;
+$container-width-wide: 1600px;
+$container-padding: 2rem;
+$container-padding-mobile: 1rem;
+
+// Header
+$header-height: 80px;
+$header-height-mobile: 64px;
+
+// Navigation
+$nav-height: 44px;
+
+// Product grid
+$product-grid-columns: 3;
+$product-grid-gap: 1rem;
+
+// Sidebar
+$sidebar-width: 280px;
+
+/* ==============================
+   BORDER RADIUS
+============================== */
+
+$radius-none: 0;
+$radius-sm: 2px;
+$radius-md: 4px;
+$radius-lg: 8px;
+$radius-xl: 12px;
+$radius-round: 50%;
+
+/* ==============================
+   SHADOW
+============================== */
+
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+$shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+$shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+$shadow-gold: 0 0 20px rgba($color-gold, 0.08);
+
+/* ==============================
+   TRANSITIONS
+============================== */
+
+$transition-fast: 0.2s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+/* ==============================
+   BREAKPOINTS
+============================== */
+
+$bp-xs: 360px;
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+$bp-2xl: 1440px;
+
+/* ==============================
+   Z-INDEX
+============================== */
+
+$z-base: 1;
+$z-dropdown: 10;
+$z-sticky: 20;
+$z-overlay: 30;
+$z-modal: 40;
+$z-toast: 50;

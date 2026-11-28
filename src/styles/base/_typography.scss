@@ -1,0 +1,230 @@
+@use "../abstracts/variables" as *;
+
+/* ==========================================
+   CHRONOS — TYPOGRAPHY
+========================================== */
+
+/* ==============================
+   BASE TYPOGRAPHY
+============================== */
+
+body {
+  font-family: $font-primary;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+  color: $color-text;
+}
+
+/* ==============================
+   HEADINGS
+============================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-secondary;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-tight;
+  color: $color-text-light;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+}
+
+h2 {
+  font-size: $font-size-3xl;
+}
+
+h3 {
+  font-size: $font-size-2xl;
+}
+
+h4 {
+  font-size: $font-size-xl;
+}
+
+h5 {
+  font-size: $font-size-lg;
+}
+
+h6 {
+  font-size: $font-size-base;
+}
+
+/* ==============================
+   PARAGRAPHS
+============================== */
+
+p {
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+}
+
+/* ==============================
+   LINKS
+============================== */
+
+a {
+  color: inherit;
+}
+
+/* ==============================
+   TEXT UTILITIES
+============================== */
+
+.text-muted {
+  color: $color-text-muted;
+}
+
+.text-subtle {
+  color: $color-text-subtle;
+}
+
+.text-gold {
+  color: $color-gold;
+}
+
+.text-light {
+  color: $color-text-light;
+}
+
+/* ==============================
+   DISPLAY TYPOGRAPHY
+============================== */
+
+.display-title {
+  font-family: $font-secondary;
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-tight;
+  letter-spacing: 0.04em;
+}
+
+.section-title {
+  font-family: $font-secondary;
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-regular;
+  letter-spacing: 0.03em;
+  line-height: $line-height-tight;
+}
+
+.logo-text {
+  font-family: $font-secondary;
+  font-weight: $font-weight-regular;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==============================
+   UI TYPOGRAPHY
+============================== */
+
+button,
+input,
+select,
+textarea {
+  font-family: $font-primary;
+}
+
+button {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+label {
+  font-size: $font-size-sm;
+}
+
+small {
+  font-size: $font-size-xs;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.nav-link {
+  font-family: $font-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ==============================
+   PRODUCT TYPOGRAPHY
+============================== */
+
+.product-title {
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+  text-transform: uppercase;
+}
+
+.product-price {
+  font-family: $font-secondary;
+  font-size: $font-size-lg;
+  color: $color-gold-light;
+  font-weight: $font-weight-medium;
+}
+
+.product-description {
+  font-size: $font-size-sm;
+  line-height: $line-height-relaxed;
+  color: $color-text-muted;
+}
+
+/* ==============================
+   RESPONSIVE TYPOGRAPHY
+============================== */
+
+@media (max-width: 992px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .display-title {
+    font-size: 2.5rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  body {
+    font-size: $font-size-sm;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  .display-title {
+    font-size: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+}

@@ -1,0 +1,33 @@
+@use "../abstracts/variables" as *;
+
+/* ==========================================
+   ORVÉN — INTRO PAGE
+========================================== */
+
+.intro-page {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  overflow: hidden;
+
+  background-color: $color-bg-dark;
+
+  /* ==========================================
+     HOME — BACKGROUND LAYER
+  ========================================== */
+
+  &__home {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    min-height: 100%;
+
+    overflow: auto;
+  }
+}

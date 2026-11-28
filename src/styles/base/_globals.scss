@@ -1,0 +1,177 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+@use "./reset";
+@use "./typography";
+
+/* ==========================================
+   CHRONOS — GLOBAL STYLES
+========================================== */
+
+/* ==============================
+   ROOT
+============================== */
+
+:root {
+  color-scheme: dark;
+}
+
+/* ==============================
+   BODY
+============================== */
+
+body {
+  background-color: $color-bg;
+  color: $color-text;
+  overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==============================
+   ROOT APP
+============================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ==============================
+   PAGE
+============================== */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: $color-bg;
+}
+
+/* ==============================
+   CONTAINER
+============================== */
+
+.container {
+  @include container;
+}
+
+.container-wide {
+  @include container($container-width-wide);
+}
+
+/* ==============================
+   SELECTION
+============================== */
+
+::selection {
+  background-color: $color-gold;
+  color: $color-bg-dark;
+}
+
+/* ==============================
+   SCROLLBAR
+============================== */
+
+html {
+  @include custom-scrollbar;
+}
+
+/* ==============================
+   BUTTON BASE
+============================== */
+
+button {
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* ==============================
+   INPUT BASE
+============================== */
+
+input,
+textarea,
+select {
+  color: $color-text;
+  background-color: $color-bg-soft;
+  border: 1px solid $color-border;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: $color-text-subtle;
+}
+
+/* ==============================
+   LINKS
+============================== */
+
+a {
+  transition: color $transition-base;
+}
+
+/* ==============================
+   GOLD UTILITIES
+============================== */
+
+.gold {
+  color: $color-gold;
+}
+
+.gold-border {
+  border-color: $color-border-gold;
+}
+
+/* ==============================
+   BACKGROUND UTILITIES
+============================== */
+
+.bg-dark {
+  background-color: $color-bg-dark;
+}
+
+.bg-soft {
+  background-color: $color-bg-soft;
+}
+
+.bg-surface {
+  background-color: $color-surface;
+}
+
+/* ==============================
+   SPACING UTILITIES
+============================== */
+
+.section {
+  padding-block: $spacing-20;
+}
+
+.section-sm {
+  padding-block: $spacing-12;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@include respond-md {
+  .section {
+    padding-block: $spacing-16;
+  }
+
+  .section-sm {
+    padding-block: $spacing-8;
+  }
+}
+
+@include respond-sm {
+  .section {
+    padding-block: $spacing-12;
+  }
+
+  .section-sm {
+    padding-block: $spacing-6;
+  }
+}

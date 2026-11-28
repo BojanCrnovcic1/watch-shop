@@ -1,0 +1,179 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.faq-page {
+  @include container;
+  padding-top: $spacing-16;
+  padding-bottom: $spacing-24;
+  color: $color-text;
+  animation: fadeIn $transition-slow;
+
+  &__header {
+    text-align: center;
+    max-width: 700px;
+    margin-inline: auto;
+    margin-bottom: $spacing-12;
+  }
+
+  &__title {
+    @include heading-font;
+    font-size: $font-size-3xl;
+    color: $color-text-light;
+    letter-spacing: 0.08em;
+    margin-bottom: $spacing-3;
+
+    @include respond-md {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__subtitle {
+    @include body-font;
+    font-size: $font-size-md;
+    color: $color-text-muted;
+    line-height: $line-height-normal;
+  }
+}
+
+/* ==============================
+   FAQ CATEGORIES FILTER
+============================== */
+
+.faq-categories {
+  @include flex(row, center, center, $spacing-2);
+  flex-wrap: wrap;
+  margin-bottom: $spacing-12;
+
+  &__btn {
+    @include button-reset;
+    @include body-font;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: $spacing-3 $spacing-6;
+    background-color: $color-bg-soft;
+    color: $color-text-muted;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    transition: all $transition-base;
+
+    &:hover {
+      color: $color-text-light;
+      border-color: $color-border-light;
+      background-color: $color-bg-hover;
+    }
+
+    &.is-active {
+      background-color: rgba($color-gold, 0.08);
+      color: $color-gold-light;
+      border-color: $color-border-gold;
+      box-shadow: $shadow-gold;
+    }
+  }
+}
+
+/* ==============================
+   FAQ ACCORDION LIST
+============================== */
+
+.faq-list {
+  max-width: 840px;
+  margin-inline: auto;
+  @include flex(column, flex-start, stretch, $spacing-4);
+}
+
+.faq-item {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  transition:
+    border-color $transition-base,
+    background-color $transition-base;
+  overflow: hidden;
+
+  &:hover {
+    border-color: $color-border-light;
+  }
+
+  &.is-open {
+    border-color: $color-border-gold;
+    background-color: $color-surface-light;
+
+    .faq-item__icon {
+      color: $color-gold;
+      transform: rotate(180deg);
+    }
+  }
+
+  &__question {
+    @include button-reset;
+    @include flex-between;
+    width: 100%;
+    padding: $spacing-6;
+    text-align: left;
+    @include body-font;
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+    color: $color-text-light;
+    letter-spacing: 0.02em;
+
+    @include respond-md {
+      font-size: $font-size-sm;
+      padding: $spacing-5;
+    }
+  }
+
+  &__icon {
+    font-size: $font-size-lg;
+    color: $color-text-muted;
+    transition:
+      transform $transition-base,
+      color $transition-base;
+    flex-shrink: 0;
+    margin-left: $spacing-4;
+  }
+
+  &__answer {
+    padding: 0 $spacing-6 $spacing-6 $spacing-6;
+    animation: slideDown $transition-base ease-out;
+
+    @include respond-md {
+      padding: 0 $spacing-5 $spacing-5 $spacing-5;
+    }
+
+    p {
+      @include body-font;
+      font-size: $font-size-sm;
+      color: $color-text-muted;
+      line-height: $line-height-relaxed;
+      margin: 0;
+    }
+  }
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
