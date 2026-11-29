@@ -7,7 +7,8 @@ export const HERO_INTRO_DATA = {
   subheadline:
     "Pažljivo odabrani satovi. Bezvremenski dizajn. Izuzetna preciznost.",
   ctaText: "ENTER // ULAZ",
-  backgroundImage: "/assets/images/hero/watch-mechanism.webp",
+  backgroundImage: "/assets/images/hero/watch.webp",
+  backgroundImageMobile: "/assets/images/hero/watch-mobile.webp",
 };
 
 export const WATCH_CATEGORIES = [

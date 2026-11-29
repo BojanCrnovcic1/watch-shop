@@ -7,11 +7,13 @@
 
 @use "./components/button";
 @use "./components/intro";
+@use "./components/product-card";
 
 @use "./layout/header";
 @use "./layout/footer";
 @use "./layout/mobile-menu";
 @use "./layout/serach-overlay";
 
+@use "./pages/home-page";
 @use "./pages/intro-page";
 @use "./pages/faq-page";
