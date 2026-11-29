@@ -8,5 +8,10 @@
 @use "./components/button";
 @use "./components/intro";
 
+@use "./layout/header";
+@use "./layout/footer";
+@use "./layout/mobile-menu";
+@use "./layout/serach-overlay";
+
 @use "./pages/intro-page";
 @use "./pages/faq-page";

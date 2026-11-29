@@ -1,0 +1,191 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal + 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: $spacing-8;
+  background: rgba(9, 9, 9, 0.97);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 900px;
+    min-height: 480px;
+  }
+
+  &__top {
+    @include flex-between;
+
+    padding-bottom: $spacing-6;
+    border-bottom: 1px solid $color-border;
+
+    > span {
+      @include heading-font;
+
+      color: $color-gold;
+      font-size: $font-size-xl;
+      letter-spacing: 0.15em;
+    }
+  }
+
+  &__close {
+    @include button-reset;
+    @include flex-center;
+    @include focus-visible;
+
+    position: relative;
+    width: 42px;
+    height: 42px;
+    color: $color-text;
+
+    span {
+      position: absolute;
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      transform: rotate(45deg);
+
+      &:last-child {
+        transform: rotate(-45deg);
+      }
+    }
+
+    &:hover {
+      color: $color-gold;
+    }
+  }
+
+  &__main {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: $spacing-16 0;
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: $spacing-8;
+    color: $color-gold;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-align: center;
+  }
+
+  &__form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid $color-border-gold;
+
+    input {
+      width: 100%;
+      height: 65px;
+      color: $color-text-light;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-family: $font-secondary;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: $font-weight-light;
+
+      &::placeholder {
+        color: $color-text-subtle;
+      }
+
+      &::-webkit-search-cancel-button {
+        cursor: pointer;
+      }
+    }
+
+    button {
+      @include button-reset;
+      @include flex-center;
+      @include focus-visible;
+
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      color: $color-gold;
+
+      &:hover {
+        color: $color-gold-light;
+      }
+    }
+  }
+
+  &__suggestions {
+    margin-top: $spacing-8;
+
+    > span {
+      display: block;
+      margin-bottom: $spacing-4;
+      color: $color-text-subtle;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+
+    > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-3;
+    }
+
+    button {
+      @include button-reset;
+
+      padding: 9px 13px;
+      color: $color-text-muted;
+      border: 1px solid $color-border;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      transition:
+        color $transition-base,
+        border-color $transition-base;
+
+      &:hover {
+        color: $color-gold-light;
+        border-color: $color-border-gold;
+      }
+    }
+  }
+
+  &__bottom {
+    @include flex-between;
+
+    padding-top: $spacing-5;
+    color: $color-text-subtle;
+    border-top: 1px solid $color-border;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+}
+
+@include respond-sm {
+  .search-overlay {
+    padding: $spacing-4;
+
+    &__content {
+      min-height: 400px;
+    }
+
+    &__main {
+      padding: $spacing-12 0;
+    }
+
+    &__form input {
+      height: 55px;
+    }
+
+    &__bottom {
+      font-size: 8px;
+    }
+  }
+}

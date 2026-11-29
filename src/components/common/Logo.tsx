@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const Logo = () => {
   return (
-    <Link to="/home" className="logo">
+    <Link to="/shop" className="logo">
       <img src="/assets/logo.svg" alt="orven logo" />
     </Link>
   );

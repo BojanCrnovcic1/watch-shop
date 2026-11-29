@@ -1,15 +1,17 @@
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 
 type PageTransitionProps = {
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 const PageTransition = ({ children }: PageTransitionProps) => {
   return (
     <motion.div
+      className="page-transition"
       initial={{
         opacity: 0,
-        y: 40,
+        y: 30,
       }}
       animate={{
         opacity: 1,
@@ -17,10 +19,10 @@ const PageTransition = ({ children }: PageTransitionProps) => {
       }}
       exit={{
         opacity: 0,
-        y: 20,
+        y: 15,
       }}
       transition={{
-        duration: 0.8,
+        duration: 0.45,
         ease: "easeOut",
       }}
     >

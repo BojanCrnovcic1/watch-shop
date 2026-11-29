@@ -1,0 +1,174 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.mobile-menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: $z-modal;
+  display: flex;
+  flex-direction: column;
+  width: min(430px, 88%);
+  height: 100%;
+  padding: 0 $spacing-6;
+  background: $color-bg-dark;
+  border-right: 1px solid $color-border-gold;
+  overflow-y: auto;
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $z-overlay;
+    background: rgba(0, 0, 0, 0.75);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  &__header {
+    @include flex-between;
+
+    min-height: $header-height-mobile;
+    border-bottom: 1px solid $color-border;
+
+    .logo img {
+      display: block;
+      width: 125px;
+      height: auto;
+    }
+  }
+
+  &__close {
+    @include button-reset;
+    @include flex-center;
+    @include focus-visible;
+
+    position: relative;
+    width: 38px;
+    height: 38px;
+    color: $color-text;
+
+    span {
+      position: absolute;
+      width: 21px;
+      height: 1px;
+      background: currentColor;
+      transform: rotate(45deg);
+
+      &:last-child {
+        transform: rotate(-45deg);
+      }
+    }
+
+    &:hover {
+      color: $color-gold;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    padding-top: $spacing-10;
+  }
+
+  &__section {
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__link {
+    @include button-reset;
+    @include flex-between;
+    @include uppercase(0.13em);
+    @include focus-visible;
+
+    width: 100%;
+    min-height: 64px;
+    color: $color-text;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    text-decoration: none;
+    border-bottom: 1px solid $color-border;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-gold-light;
+    }
+  }
+
+  &__shop-trigger {
+    border-bottom: 0;
+
+    &.is-expanded {
+      color: $color-gold;
+    }
+  }
+
+  &__chevron {
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform $transition-base;
+  }
+
+  .is-expanded &__chevron {
+    transform: rotate(225deg);
+  }
+
+  &__categories {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 0 $spacing-3 $spacing-4;
+  }
+
+  &__category {
+    padding: 13px 0;
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-gold-light;
+    }
+  }
+
+  &__item-count {
+    @include flex-center;
+
+    width: 23px;
+    height: 23px;
+    color: $color-bg-dark;
+    background: $color-gold;
+    border-radius: $radius-round;
+    font-size: 10px;
+  }
+
+  &__footer {
+    @include flex-column;
+
+    gap: 10px;
+    margin-top: auto;
+    padding: $spacing-8 0;
+    color: $color-text-subtle;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+}
+
+@include respond-xs {
+  .mobile-menu {
+    padding-inline: $spacing-4;
+
+    &__content {
+      padding-top: $spacing-6;
+    }
+
+    &__link {
+      min-height: 58px;
+      font-size: $font-size-xs;
+    }
+  }
+}
