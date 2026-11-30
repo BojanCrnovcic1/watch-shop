@@ -9,6 +9,7 @@
 @use "./components/intro";
 @use "./components/product-card";
 @use "./components/product";
+@use "./components/contact-form";
 @use "./components/cart-drawer";
 @use "./components/cart";
 
@@ -21,4 +22,6 @@
 @use "./pages/product-page";
 @use "./pages/wishlist-page";
 @use "./pages/intro-page";
+@use "./pages/about-page";
+@use "./pages/contact-page";
 @use "./pages/faq-page";

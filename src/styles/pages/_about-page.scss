@@ -1,0 +1,543 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.about-page {
+  background: $color-bg;
+  overflow: hidden;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  color: $color-gold;
+  font-family: $font-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+// ==========================================
+// HERO
+// ==========================================
+
+.about-hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  max-height: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: $color-bg-dark;
+  isolation: isolate;
+
+  &__background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background: $color-bg-dark;
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      opacity: 0.68;
+      filter: saturate(0.72);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          90deg,
+          rgba($color-bg-dark, 0.98) 0%,
+          rgba($color-bg-dark, 0.88) 35%,
+          rgba($color-bg-dark, 0.48) 70%,
+          rgba($color-bg-dark, 0.35) 100%
+        ),
+        linear-gradient(0deg, $color-bg-dark 0%, transparent 35%);
+      pointer-events: none;
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(0deg, $color-bg-dark 0%, transparent 25%),
+      linear-gradient(180deg, rgba($color-bg-dark, 0.3), transparent 30%);
+    pointer-events: none;
+  }
+
+  &__content {
+    @include container;
+    padding-top: $spacing-16;
+    padding-bottom: $spacing-16;
+  }
+
+  h1 {
+    @include heading-font;
+    color: $color-text-light;
+    font-size: clamp(3.5rem, 7vw, 6.8rem);
+    line-height: 0.98;
+    font-weight: $font-weight-regular;
+    margin: $spacing-6 0;
+    max-width: 850px;
+  }
+
+  p {
+    max-width: 530px;
+    color: $color-text-muted;
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-8;
+    margin-top: $spacing-10;
+    padding-bottom: $spacing-3;
+    border-bottom: 1px solid $color-gold;
+    color: $color-text-light;
+    font-size: $font-size-xs;
+    letter-spacing: 0.13em;
+    transition: color $transition-base;
+
+    span {
+      color: $color-gold;
+      font-size: $font-size-lg;
+      transition: transform $transition-base;
+    }
+
+    &:hover {
+      color: $color-gold-light;
+
+      span {
+        transform: translate(3px, -3px);
+      }
+    }
+  }
+
+  &__bottom {
+    position: absolute;
+    bottom: $spacing-8;
+    left: 0;
+    right: 0;
+    @include container;
+    @include flex-between;
+    color: $color-text-subtle;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+}
+
+// ==========================================
+// STORY
+// ==========================================
+
+.story-section {
+  padding: $spacing-24 0;
+  background: $color-bg;
+
+  &__container {
+    @include container;
+  }
+
+  &__intro {
+    margin-bottom: $spacing-16;
+
+    h2 {
+      @include heading-font;
+      color: $color-text-light;
+      font-size: clamp(2.7rem, 5vw, 4.8rem);
+      line-height: $line-height-tight;
+      margin-top: $spacing-4;
+    }
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp($spacing-8, 7vw, $spacing-24);
+    align-items: center;
+  }
+
+  &__visual {
+    min-height: 560px;
+    padding: $spacing-5;
+    border: 1px solid $color-border;
+    background: $color-bg-dark;
+  }
+
+  &__visual-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+    overflow: hidden;
+    border: 1px solid $color-border-gold;
+
+    background-image:
+      linear-gradient(
+        0deg,
+        rgba($color-bg-dark, 0.72) 0%,
+        rgba($color-bg-dark, 0.08) 45%,
+        rgba($color-bg-dark, 0.12) 100%
+      ),
+      url("/assets/images/about/orven-about-story.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      width: 55px;
+      height: 55px;
+      border-color: $color-gold;
+      border-style: solid;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    &::before {
+      top: $spacing-5;
+      left: $spacing-5;
+      border-width: 1px 0 0 1px;
+    }
+
+    &::after {
+      right: $spacing-5;
+      bottom: $spacing-5;
+      border-width: 0 1px 1px 0;
+    }
+  }
+
+  // Uklanja dekorativno slovo O.
+  // Fotografija je sada glavni vizuelni element okvira.
+  &__visual-mark {
+    display: none;
+  }
+
+  &__visual-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: $spacing-8;
+    left: $spacing-8;
+    color: $color-text-light;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  &__text {
+    max-width: 560px;
+  }
+
+  &__number {
+    color: $color-gold;
+    font-size: $font-size-xs;
+    letter-spacing: 0.16em;
+  }
+
+  &__text h3 {
+    @include heading-font;
+    color: $color-text-light;
+    font-size: clamp(2.3rem, 4vw, 3.6rem);
+    line-height: $line-height-tight;
+    margin: $spacing-6 0;
+  }
+
+  &__text p {
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+    margin-bottom: $spacing-5;
+  }
+
+  &__signature {
+    display: inline-block;
+    margin-top: $spacing-6;
+    color: $color-gold;
+    font-size: $font-size-xs;
+    letter-spacing: 0.2em;
+  }
+}
+
+// ==========================================
+// PHILOSOPHY
+// ==========================================
+
+.brand-philosophy {
+  padding: $spacing-24 0;
+  background: $color-bg-soft;
+  border-top: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    max-width: 650px;
+    margin-bottom: $spacing-16;
+
+    h2 {
+      @include heading-font;
+      color: $color-text-light;
+      font-size: clamp(2.7rem, 5vw, 4.6rem);
+      line-height: $line-height-tight;
+      margin: $spacing-5 0;
+    }
+
+    p {
+      color: $color-text-muted;
+      font-size: $font-size-sm;
+      line-height: $line-height-relaxed;
+    }
+  }
+
+  &__grid {
+    @include grid(4, $spacing-4);
+  }
+
+  &__item {
+    min-height: 270px;
+    padding: $spacing-6;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition:
+      border-color $transition-base,
+      transform $transition-base,
+      background-color $transition-base;
+
+    &:hover {
+      border-color: $color-border-gold;
+      background: $color-bg-elevated;
+      transform: translateY(-4px);
+    }
+  }
+
+  &__number {
+    color: $color-gold;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+  }
+
+  &__item-content h3 {
+    @include heading-font;
+    color: $color-text-light;
+    font-size: $font-size-2xl;
+    margin-bottom: $spacing-3;
+  }
+
+  &__item-content p {
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+    line-height: $line-height-relaxed;
+  }
+
+  &__decoration {
+    position: absolute;
+    top: $spacing-5;
+    right: $spacing-5;
+    color: rgba($color-gold, 0.35);
+    font-size: $font-size-xl;
+  }
+}
+
+// ==========================================
+// CTA
+// ==========================================
+
+.about-cta {
+  padding: $spacing-24 $spacing-4;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba($color-gold, 0.09),
+      transparent 55%
+    ),
+    $color-bg-dark;
+
+  &__content {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  h2 {
+    @include heading-font;
+    color: $color-text-light;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    line-height: $line-height-tight;
+    margin: $spacing-5 0;
+  }
+
+  p {
+    max-width: 540px;
+    margin: 0 auto;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-6;
+    margin-top: $spacing-8;
+    padding: $spacing-4 $spacing-6;
+    border: 1px solid $color-border-gold;
+    color: $color-text-light;
+    font-size: $font-size-xs;
+    letter-spacing: 0.12em;
+    transition:
+      background-color $transition-base,
+      border-color $transition-base;
+
+    span {
+      color: $color-gold;
+    }
+
+    &:hover {
+      background: rgba($color-gold, 0.08);
+      border-color: $color-gold;
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@include respond-lg {
+  .brand-philosophy__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-section__visual {
+    min-height: 470px;
+  }
+
+  .story-section__visual-frame {
+    min-height: 430px;
+  }
+}
+
+@include respond-md {
+  .about-hero {
+    min-height: 620px;
+    height: auto;
+
+    &__content {
+      padding-top: $spacing-24;
+      padding-bottom: $spacing-24;
+    }
+
+    &__background img {
+      object-position: center;
+    }
+  }
+
+  .story-section,
+  .brand-philosophy {
+    padding: $spacing-16 0;
+  }
+
+  .story-section__content {
+    grid-template-columns: 1fr;
+    gap: $spacing-10;
+  }
+
+  .story-section__visual {
+    min-height: 400px;
+  }
+
+  .story-section__visual-frame {
+    min-height: 360px;
+  }
+
+  .story-section__text {
+    max-width: 100%;
+  }
+}
+
+@include respond-sm {
+  .about-hero {
+    min-height: 570px;
+
+    h1 {
+      font-size: clamp(3rem, 12vw, 4.5rem);
+    }
+
+    p {
+      font-size: $font-size-sm;
+    }
+
+    &__bottom {
+      font-size: 9px;
+    }
+
+    &__background img {
+      object-position: center;
+    }
+  }
+
+  .brand-philosophy__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-philosophy__item {
+    min-height: 220px;
+  }
+
+  .story-section__visual {
+    min-height: 330px;
+    padding: $spacing-3;
+  }
+
+  .story-section__visual-frame {
+    min-height: 300px;
+    background-position: center;
+  }
+
+  .about-cta {
+    padding: $spacing-16 $spacing-4;
+  }
+}
+
+@include respond-xs {
+  .about-hero__bottom {
+    letter-spacing: 0.08em;
+  }
+
+  .story-section__intro h2,
+  .brand-philosophy__header h2 {
+    font-size: 2.5rem;
+  }
+}

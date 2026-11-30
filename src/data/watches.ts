@@ -481,6 +481,158 @@ export const MOCK_WATCHES: Watch[] = [
     ],
     relatedWatchIds: ["w-001", "w-006"],
   },
+
+  // 10 - OMEGA SEAMASTER AQUA TERRA
+  {
+    id: "w-010",
+    slug: "omega-seamaster-aqua-terra",
+    brand: "OMEGA",
+    name: "SEAMASTER AQUA TERRA",
+    tagline: "SWISS LUXURY // MASTER CHRONOMETER // 150M",
+    price: 9800,
+    category: "muški",
+    isNew: true,
+    description:
+      "Omega Seamaster Aqua Terra predstavlja spoj vrhunske švajcarske časovničarske tradicije, luksuznog dizajna i izuzetne preciznosti. Prepoznatljiv plavi teak-pattern brojčanik, elegantno čelično kućište i Master Chronometer automatski mehanizam čine ovaj model izborom za ljubitelje vrhunskog urarstva.",
+    variants: [
+      {
+        id: "var-010-blu",
+        colorName: "Ocean Blue",
+        hexCode: "#173B5A",
+        sku: "220.10.38.20.03.001",
+        stock: 1,
+        images: [
+          "/assets/images/watches/omega-seamaster-aqua-terra/main.webp",
+          "/assets/images/watches/omega-seamaster-aqua-terra/side.webp",
+          "/assets/images/watches/omega-seamaster-aqua-terra/detail.webp",
+        ],
+      },
+    ],
+    specs: {
+      waterResistance: "150m / 15 ATM",
+      caseMaterial: "Nerđajući čelik",
+      caseDiameter: "38 mm",
+      caseThickness: "12.3 mm",
+      glass: "Safirno staklo",
+      movement: "Automatski",
+      caliber: "Omega 8800 Co-Axial Master Chronometer",
+      powerReserve: "55 sati",
+      strapMaterial: "Nerđajući čelik",
+    },
+    reviews: [
+      {
+        id: "rev-11",
+        author: "Dario M.",
+        rating: 5,
+        date: "2026-11-12",
+        comment:
+          "Vrhunska završna obrada i nevjerovatan brojčanik. Sat koji uživo izgleda još impresivnije.",
+        verifiedPurchase: true,
+      },
+    ],
+    relatedWatchIds: ["w-001", "w-004"],
+  },
+
+  // 11 - CASIO EDIFICE EFR-S108D
+  {
+    id: "w-011",
+    slug: "casio-edifice-efr-s108d",
+    brand: "CASIO",
+    name: "EDIFICE EFR-S108D",
+    tagline: "SPORT ELEGANCE // SAPPHIRE CRYSTAL // 100M",
+    price: 450,
+    category: "muški",
+    description:
+      "Casio Edifice EFR-S108D kombinuje sportski karakter i elegantan minimalistički dizajn. Tanko čelično kućište, plavi brojčanik i safirno staklo daju mu sofisticiran izgled, dok pouzdani kvarcni mehanizam osigurava preciznost u svakodnevnoj upotrebi.",
+    variants: [
+      {
+        id: "var-011-blu",
+        colorName: "Navy Blue",
+        hexCode: "#183D63",
+        sku: "EFR-S108D-2AV",
+        stock: 7,
+        images: [
+          "/assets/images/watches/casio-edifice-efr-s108d/main.webp",
+          "/assets/images/watches/casio-edifice-efr-s108d/side.webp",
+          "/assets/images/watches/casio-edifice-efr-s108d/detail.webp",
+        ],
+      },
+    ],
+    specs: {
+      waterResistance: "100m / 10 ATM",
+      caseMaterial: "Nerđajući čelik",
+      caseDiameter: "39.9 mm",
+      caseThickness: "7.8 mm",
+      glass: "Safirno staklo",
+      movement: "Kvarcni",
+      caliber: "Casio Quartz",
+      powerReserve: "Baterija",
+      strapMaterial: "Nerđajući čelik",
+    },
+    reviews: [
+      {
+        id: "rev-12",
+        author: "Petar S.",
+        rating: 5,
+        date: "2026-11-15",
+        comment:
+          "Odličan elegantni sportski sat. Tanak je, udoban i ima veoma lijep brojčanik.",
+        verifiedPurchase: true,
+      },
+    ],
+    relatedWatchIds: ["w-002", "w-006"],
+  },
+
+  // 12 - SEIKO 5 SPORTS
+  {
+    id: "w-012",
+    slug: "seiko-5-sports-srpe53",
+    brand: "SEIKO",
+    name: "5 SPORTS SRPE53",
+    tagline: "JAPANESE AUTOMATIC // SPORT ELEGANCE // BLUE DIAL",
+    price: 750,
+    category: "muški",
+    isNew: true,
+    description:
+      "Seiko 5 Sports SRPE53 predstavlja spoj sportskog karaktera i svakodnevne elegancije. Prepoznatljiv plavi sunburst brojčanik, čelična narukvica i automatski mehanizam daju mu sofisticiran, ali istovremeno moderan izgled. Idealan je izbor za one koji žele pouzdan automatski sat koji se jednako dobro uklapa u poslovne i casual kombinacije.",
+    variants: [
+      {
+        id: "var-012-blu",
+        colorName: "Midnight Blue",
+        hexCode: "#244B70",
+        sku: "SRPE53K1",
+        stock: 5,
+        images: [
+          "/assets/images/watches/seiko-5-sports-srpe53/main.webp",
+          "/assets/images/watches/seiko-5-sports-srpe53/side.webp",
+          "/assets/images/watches/seiko-5-sports-srpe53/detail.webp",
+        ],
+      },
+    ],
+    specs: {
+      waterResistance: "100m / 10 ATM",
+      caseMaterial: "Nerđajući čelik",
+      caseDiameter: "40 mm",
+      caseThickness: "11.5 mm",
+      glass: "Hardlex staklo",
+      movement: "Automatski",
+      caliber: "Seiko 4R36",
+      powerReserve: "41 sat",
+      strapMaterial: "Nerđajući čelik",
+    },
+    reviews: [
+      {
+        id: "rev-13",
+        author: "Vladimir P.",
+        rating: 5,
+        date: "2026-11-18",
+        comment:
+          "Prelijep plavi brojčanik i odličan svakodnevni sat. Sportski izgled, ali dovoljno elegantan za svaku priliku.",
+        verifiedPurchase: true,
+      },
+    ],
+    relatedWatchIds: ["w-001", "w-003"],
+  },
 ];
 
 // Formatiranje cijena: 3.200 KM

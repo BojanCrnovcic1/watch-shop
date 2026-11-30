@@ -1,0 +1,181 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.contact-page {
+  min-height: 100vh;
+  background: $color-bg;
+}
+
+.contact-hero {
+  position: relative;
+  overflow: hidden;
+  padding: $spacing-24 0 $spacing-20;
+  background:
+    radial-gradient(
+      ellipse at 78% 45%,
+      rgba($color-gold, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(120deg, $color-bg-dark, $color-bg-soft);
+
+  &__container {
+    @include container;
+    position: relative;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  h1 {
+    @include heading-font;
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: $spacing-5 0;
+    color: $color-text-light;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 0.98;
+  }
+
+  p {
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+  }
+
+  &__decoration {
+    position: absolute;
+    top: 50%;
+    right: 8%;
+    width: clamp(180px, 24vw, 340px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    border: 1px solid rgba($color-gold, 0.16);
+    border-radius: $radius-round;
+    @include flex-center;
+    box-shadow:
+      0 0 0 18px rgba($color-gold, 0.025),
+      0 0 0 42px rgba($color-gold, 0.02);
+
+    span {
+      @include heading-font;
+      color: rgba($color-gold, 0.35);
+      font-size: clamp(8rem, 17vw, 15rem);
+      line-height: 1;
+    }
+  }
+}
+
+.contact-content {
+  padding: $spacing-24 0;
+
+  &__container {
+    @include container;
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: clamp($spacing-8, 6vw, $spacing-20);
+  }
+
+  &__intro {
+    position: sticky;
+    top: calc(#{$header-height} + #{$spacing-8});
+
+    h2 {
+      @include heading-font;
+      margin: $spacing-5 0;
+      color: $color-text-light;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      line-height: $line-height-tight;
+    }
+
+    > p {
+      max-width: 420px;
+      color: $color-text-muted;
+      font-size: $font-size-sm;
+      line-height: $line-height-relaxed;
+    }
+  }
+
+  &__note {
+    display: flex;
+    align-items: center;
+    gap: $spacing-4;
+    margin-top: $spacing-12;
+    color: $color-text-subtle;
+    font-size: 10px;
+    letter-spacing: 0.17em;
+  }
+
+  &__note-line {
+    width: 42px;
+    height: 1px;
+    background: $color-gold;
+  }
+}
+
+@include respond-lg {
+  .contact-content__container {
+    grid-template-columns: 1fr;
+    gap: $spacing-10;
+  }
+
+  .contact-content__intro {
+    position: static;
+
+    h2 {
+      font-size: 3rem;
+    }
+  }
+
+  .contact-content__note {
+    margin-top: $spacing-6;
+  }
+}
+
+@include respond-md {
+  .contact-hero {
+    padding: $spacing-20 0 $spacing-16;
+
+    &__container {
+      min-height: 300px;
+    }
+
+    &__decoration {
+      right: 5%;
+      opacity: 0.5;
+    }
+  }
+
+  .contact-content {
+    padding: $spacing-16 0;
+  }
+}
+
+@include respond-sm {
+  .contact-hero {
+    padding: $spacing-16 0;
+
+    h1 {
+      font-size: clamp(3rem, 12vw, 4.5rem);
+    }
+
+    &__container {
+      min-height: 270px;
+    }
+
+    &__decoration {
+      top: 45%;
+      right: -25%;
+      opacity: 0.25;
+    }
+  }
+
+  .contact-content__intro h2 {
+    font-size: 2.5rem;
+  }
+}
