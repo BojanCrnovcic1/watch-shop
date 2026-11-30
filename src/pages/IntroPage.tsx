@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import IntroScreen from "../components/intro/IntroScreen";
 import IntroTransition from "../components/intro/IntroTransition";
-import HomePage from "./HomePage";
 
 export default function IntroPage() {
   const navigate = useNavigate();
@@ -26,15 +26,8 @@ export default function IntroPage() {
 
   return (
     <main className="intro-page">
-      {/* Home rendered underneath Intro */}
-      <div className="intro-page__home">
-        <HomePage />
-      </div>
-
-      {/* Intro screen */}
       <IntroScreen onEnter={handleEnter} transitioning={transitioning} />
 
-      {/* Transition overlay */}
       <IntroTransition
         active={transitioning}
         onComplete={handleTransitionComplete}

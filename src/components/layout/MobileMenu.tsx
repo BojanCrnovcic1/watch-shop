@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import Logo from "../common/Logo";
 import { navigationLinks, shopCategories } from "../../data/navigationLinks";
+import { useWishlist } from "../../hooks/useWishlist";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ interface MobileMenuProps {
 
 const MobileMenu = ({ isOpen, onClose, onSearch }: MobileMenuProps) => {
   const [shopExpanded, setShopExpanded] = useState(false);
+  const { wishlistCount } = useWishlist();
 
   useEffect(() => {
     if (!isOpen) {
@@ -128,8 +130,13 @@ const MobileMenu = ({ isOpen, onClose, onSearch }: MobileMenuProps) => {
                 className="mobile-menu__link"
                 onClick={onClose}
               >
-                WISHLIST
-                <span className="mobile-menu__item-count">0</span>
+                <span>WISHLIST</span>
+
+                {wishlistCount > 0 && (
+                  <span className="mobile-menu__item-count">
+                    {wishlistCount}
+                  </span>
+                )}
               </Link>
 
               <button

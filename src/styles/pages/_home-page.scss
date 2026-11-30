@@ -23,10 +23,13 @@
 .home-hero {
   position: relative;
   display: flex;
-  min-height: min(850px, calc(100svh - $header-height));
-  height: min(850px, calc(100svh - $header-height));
-  max-height: 950px;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  max-height: none;
   overflow: hidden;
+  isolation: isolate;
   background: $color-bg-dark;
 
   &__background {
@@ -39,8 +42,10 @@
       @include image-cover;
 
       object-position: center;
-      transform: scale(1.035);
-      animation: hero-background-reveal 1.8s ease-out both;
+      transform: scale(1);
+      opacity: 1;
+      animation: none;
+      will-change: auto;
     }
   }
 
@@ -48,21 +53,23 @@
     @include absolute-fill;
 
     z-index: $z-base;
+    pointer-events: none;
 
     background:
       linear-gradient(
         90deg,
-        rgba(9, 9, 9, 0.94) 0%,
-        rgba(9, 9, 9, 0.76) 38%,
-        rgba(9, 9, 9, 0.2) 75%,
-        rgba(9, 9, 9, 0.3) 100%
+        rgba(8, 8, 8, 0.96) 0%,
+        rgba(8, 8, 8, 0.82) 22%,
+        rgba(8, 8, 8, 0.58) 45%,
+        rgba(8, 8, 8, 0.18) 75%,
+        rgba(8, 8, 8, 0.08) 100%
       ),
       linear-gradient(
         0deg,
-        rgba(9, 9, 9, 0.75) 0%,
-        transparent 28%,
-        transparent 75%,
-        rgba(9, 9, 9, 0.2) 100%
+        rgba(8, 8, 8, 0.78) 0%,
+        rgba(8, 8, 8, 0.2) 22%,
+        transparent 50%,
+        rgba(8, 8, 8, 0.18) 100%
       );
   }
 
@@ -72,13 +79,16 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    width: 100%;
     padding-top: $spacing-16;
-    padding-bottom: $spacing-16;
+    padding-bottom: $spacing-20;
   }
 
   &__content {
     max-width: 720px;
-    animation: hero-content-reveal 1s 0.25s ease both;
+
+    animation: hero-content-reveal 1.1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
   }
 
   &__established {
@@ -87,31 +97,34 @@
     color: $color-gold-light;
     font-family: $font-mono;
     font-size: $font-size-xs;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
   }
 
   &__line {
     display: block;
-    width: 54px;
+    width: 56px;
     height: 1px;
     margin-bottom: $spacing-6;
     background: $color-gold;
+    box-shadow: 0 0 12px rgba($color-gold, 0.2);
   }
 
   h1 {
     @include heading-font;
 
-    max-width: 720px;
+    max-width: 750px;
     margin: 0;
     color: $color-text-light;
-    font-size: clamp(3.5rem, 7vw, 6.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    font-size: clamp(3.75rem, 7.2vw, 7rem);
+    font-weight: $font-weight-medium;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
 
   p {
-    max-width: 490px;
+    max-width: 480px;
     margin: $spacing-6 0 0;
     color: $color-text-muted;
     font-size: $font-size-base;
@@ -123,26 +136,42 @@
     @include button-hover;
     @include focus-visible;
 
+    position: relative;
     width: fit-content;
-    min-width: 190px;
+    min-width: 200px;
     margin-top: $spacing-10;
     padding: $spacing-4 $spacing-6;
+    overflow: hidden;
     color: $color-text-light;
     border: 1px solid $color-border-gold;
+    background: rgba(255, 255, 255, 0.015);
     font-size: $font-size-xs;
     font-weight: $font-weight-medium;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.16em;
     text-decoration: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
     transition:
       color $transition-base,
       background-color $transition-base,
       border-color $transition-base,
       transform $transition-base;
 
+    span {
+      display: inline-block;
+      color: $color-gold-light;
+      transition: transform $transition-base;
+    }
+
     &:hover {
       color: $color-text-dark;
-      background: $color-gold;
       border-color: $color-gold;
+      background: $color-gold;
+
+      span {
+        color: $color-text-dark;
+        transform: translate(3px, -3px);
+      }
     }
   }
 
@@ -154,21 +183,56 @@
     bottom: $spacing-8;
     left: $container-padding;
     z-index: $z-base + 1;
+    gap: $spacing-4;
     padding-top: $spacing-4;
-    border-top: 1px solid $color-border;
+    border-top: 1px solid rgba($color-gold, 0.2);
     color: $color-text-subtle;
+    font-family: $font-mono;
     font-size: $font-size-xs;
     letter-spacing: 0.14em;
+
+    span {
+      &:first-child {
+        opacity: 0.85;
+      }
+
+      &:last-child {
+        text-align: right;
+      }
+    }
+  }
+
+  @include respond-xl {
+    &__content {
+      max-width: 650px;
+    }
+
+    h1 {
+      font-size: clamp(3.75rem, 6.5vw, 6.5rem);
+    }
   }
 
   @include respond-md {
-    min-height: 680px;
-    height: calc(100svh - $header-height-mobile);
+    min-height: 100svh;
 
     &__overlay {
       background:
-        linear-gradient(90deg, rgba(9, 9, 9, 0.9), rgba(9, 9, 9, 0.45)),
-        linear-gradient(0deg, rgba(9, 9, 9, 0.65), transparent 50%);
+        linear-gradient(
+          90deg,
+          rgba(8, 8, 8, 0.94) 0%,
+          rgba(8, 8, 8, 0.78) 35%,
+          rgba(8, 8, 8, 0.42) 100%
+        ),
+        linear-gradient(0deg, rgba(8, 8, 8, 0.78) 0%, transparent 45%);
+    }
+
+    &__container {
+      padding-top: $spacing-12;
+      padding-bottom: $spacing-16;
+    }
+
+    &__content {
+      max-width: 600px;
     }
 
     &__bottom {
@@ -178,29 +242,100 @@
   }
 
   @include respond-sm {
-    min-height: 620px;
-    max-height: 760px;
+    min-height: 100svh;
+    height: 100svh;
+
+    &__background {
+      img {
+        object-position: 62% center;
+      }
+    }
+
+    &__overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(8, 8, 8, 0.92) 0%,
+          rgba(8, 8, 8, 0.72) 55%,
+          rgba(8, 8, 8, 0.36) 100%
+        ),
+        linear-gradient(
+          0deg,
+          rgba(8, 8, 8, 0.85) 0%,
+          rgba(8, 8, 8, 0.15) 40%,
+          rgba(8, 8, 8, 0.25) 100%
+        );
+    }
+
+    &__container {
+      padding-top: $spacing-10;
+      padding-bottom: $spacing-16;
+    }
 
     &__content {
       max-width: 100%;
     }
 
+    &__established {
+      margin-bottom: $spacing-5;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+    }
+
+    &__line {
+      width: 42px;
+      margin-bottom: $spacing-5;
+    }
+
     h1 {
+      max-width: 100%;
       font-size: clamp(3rem, 12vw, 4.5rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
     }
 
     p {
-      max-width: 390px;
+      max-width: 360px;
+      margin-top: $spacing-5;
       font-size: $font-size-sm;
     }
 
+    &__cta {
+      min-width: 175px;
+      margin-top: $spacing-8;
+      padding: $spacing-4 $spacing-5;
+    }
+
     &__bottom {
+      bottom: $spacing-5;
       gap: $spacing-3;
-      font-size: 0.6rem;
+      padding-top: $spacing-3;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
 
       span:nth-child(2) {
         display: none;
       }
+    }
+  }
+
+  @include respond-xs {
+    &__background {
+      img {
+        object-position: 65% center;
+      }
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 13vw, 4rem);
+    }
+
+    p {
+      font-size: $font-size-xs;
+    }
+
+    &__bottom {
+      font-size: 0.54rem;
     }
   }
 }
@@ -218,7 +353,7 @@
     color: $color-gold;
     font-size: $font-size-xs;
     font-weight: $font-weight-medium;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
   }
 
   &__main {
@@ -232,8 +367,9 @@
 
     margin: 0;
     color: $color-text-light;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: $line-height-tight;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
 
     span {
       color: $color-gold;
@@ -243,7 +379,7 @@
 
   p {
     max-width: 580px;
-    margin: $spacing-3 0 0;
+    margin: $spacing-4 0 0;
     color: $color-text-muted;
     font-size: $font-size-sm;
     line-height: $line-height-relaxed;
@@ -254,21 +390,37 @@
     color: $color-text-subtle;
     font-family: $font-mono;
     font-size: $font-size-xs;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
   }
 
-  @include respond-sm {
-    margin-bottom: $spacing-6;
-
+  @include respond-md {
     &__main {
       align-items: flex-end;
     }
 
     h2 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+    }
+  }
+
+  @include respond-sm {
+    margin-bottom: $spacing-6;
+
+    &__eyebrow {
+      font-size: 0.65rem;
+    }
+
+    &__main {
+      align-items: flex-start;
+    }
+
+    h2 {
       font-size: $font-size-3xl;
+      line-height: 1.05;
     }
 
     p {
+      margin-top: $spacing-3;
       font-size: $font-size-xs;
     }
 
@@ -283,7 +435,7 @@
 ========================================== */
 
 .featured-section {
-  padding: $spacing-24 0;
+  padding: clamp(4rem, 8vw, 7rem) 0;
   background: $color-bg;
 }
 
@@ -303,7 +455,7 @@
   &__empty {
     @include flex-column-center;
 
-    min-height: 260px;
+    min-height: 280px;
     padding: $spacing-10;
     color: $color-text-muted;
     border: 1px solid $color-border;
@@ -318,8 +470,13 @@
   }
 
   &__empty-icon {
+    margin-bottom: $spacing-3;
     color: $color-gold;
     font-size: $font-size-2xl;
+  }
+
+  @include respond-xl {
+    gap: $spacing-5;
   }
 
   @include respond-md {
@@ -337,7 +494,7 @@
 ========================================== */
 
 .catalog-section {
-  padding: $spacing-24 0;
+  padding: clamp(4rem, 8vw, 7rem) 0;
   background: $color-bg-dark;
   scroll-margin-top: $header-height;
 
@@ -348,10 +505,22 @@
 
     display: block;
     margin: $spacing-8 auto 0;
-    padding: $spacing-3;
+    padding: $spacing-3 $spacing-5;
     color: $color-gold;
     font-size: $font-size-xs;
     letter-spacing: 0.15em;
+    transition: color $transition-base;
+
+    span {
+      display: inline-block;
+      margin-left: $spacing-3;
+      font-size: $font-size-lg;
+      transition: transform $transition-base;
+    }
+
+    &:hover span {
+      transform: rotate(90deg);
+    }
   }
 
   @include respond-sm {
@@ -370,7 +539,9 @@
   margin-bottom: $spacing-6;
   padding-bottom: $spacing-4;
   overflow-x: auto;
+  overflow-y: hidden;
   border-bottom: 1px solid $color-border;
+  scrollbar-width: thin;
 
   @include custom-scrollbar(3px);
 
@@ -386,6 +557,7 @@
     font-size: $font-size-xs;
     letter-spacing: 0.08em;
     white-space: nowrap;
+    transition: color $transition-base;
 
     &::after {
       position: absolute;
@@ -396,7 +568,7 @@
       background: $color-gold;
       content: "";
       transform: scaleX(0);
-      transform-origin: left;
+      transform-origin: center;
       transition: transform $transition-base;
     }
 
@@ -410,6 +582,17 @@
       &::after {
         transform: scaleX(1);
       }
+    }
+  }
+
+  @include respond-sm {
+    gap: $spacing-1;
+    margin-bottom: $spacing-5;
+    padding-bottom: $spacing-3;
+
+    &__button {
+      padding: $spacing-3;
+      font-size: 0.65rem;
     }
   }
 }
@@ -427,6 +610,11 @@
   padding: $spacing-5;
   border: 1px solid $color-border;
   background: $color-bg-soft;
+  transition: border-color $transition-base;
+
+  &:hover {
+    border-color: rgba($color-gold, 0.4);
+  }
 
   &__search {
     @include flex(row, flex-start, center, $spacing-3);
@@ -434,6 +622,11 @@
     min-width: 0;
     padding-bottom: $spacing-2;
     border-bottom: 1px solid $color-border-light;
+    transition: border-color $transition-base;
+
+    &:focus-within {
+      border-color: $color-gold;
+    }
 
     input {
       width: 100%;
@@ -448,6 +641,7 @@
 
       &::placeholder {
         color: $color-text-subtle;
+        transition: color $transition-base;
       }
 
       &:focus-visible {
@@ -457,6 +651,7 @@
   }
 
   &__search-icon {
+    flex-shrink: 0;
     color: $color-gold;
     font-size: $font-size-xl;
   }
@@ -465,6 +660,7 @@
     @include button-reset;
     @include gold-hover;
 
+    flex-shrink: 0;
     color: $color-text-muted;
     font-size: $font-size-xl;
   }
@@ -476,6 +672,7 @@
   &__select-wrapper {
     @include flex-column;
 
+    min-width: 0;
     gap: $spacing-2;
   }
 
@@ -519,6 +716,11 @@
     font-size: $font-size-xs;
     white-space: nowrap;
     cursor: pointer;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-text-light;
+    }
 
     input {
       position: absolute;
@@ -532,6 +734,7 @@
 
         &::after {
           opacity: 1;
+          transform: rotate(45deg) scale(1);
         }
       }
 
@@ -562,12 +765,16 @@
       border-bottom: 1px solid $color-text-dark;
       content: "";
       opacity: 0;
-      transform: rotate(45deg);
+      transform: rotate(45deg) scale(0.7);
+      transition:
+        opacity $transition-fast,
+        transform $transition-fast;
     }
   }
 
   @include respond-xl {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: $spacing-5;
 
     &__search {
       grid-column: 1 / -1;
@@ -597,13 +804,20 @@
 
     &__toggles {
       justify-content: flex-start;
+      flex-wrap: wrap;
       padding-top: $spacing-4;
       border-top: 1px solid $color-border;
     }
   }
 
   @include respond-sm {
+    gap: $spacing-4;
+    margin-bottom: $spacing-6;
     padding: $spacing-4;
+
+    &__search {
+      gap: $spacing-2;
+    }
 
     &__controls {
       gap: $spacing-4;
@@ -614,6 +828,10 @@
       min-width: 0;
     }
 
+    &__label {
+      font-size: 0.58rem;
+    }
+
     select {
       max-width: 100%;
       width: 100%;
@@ -621,8 +839,46 @@
     }
 
     &__toggles {
-      flex-wrap: wrap;
+      gap: $spacing-3;
+      padding-top: $spacing-3;
     }
+
+    &__checkbox {
+      font-size: 0.62rem;
+    }
+  }
+}
+
+/* ==========================================
+   CATALOG RESULTS
+========================================== */
+
+.catalog-results {
+  @include flex-between;
+
+  flex-wrap: wrap;
+  gap: $spacing-4;
+  margin-bottom: $spacing-6;
+
+  &__info {
+    color: $color-text-subtle;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    letter-spacing: 0.12em;
+
+    strong {
+      color: $color-gold-light;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .catalog-section__reset {
+    margin: 0;
+    padding: $spacing-2 0;
+  }
+
+  @include respond-sm {
+    margin-bottom: $spacing-4;
   }
 }
 
@@ -631,8 +887,14 @@
 ========================================== */
 
 .limited-section {
-  padding: $spacing-24 0;
-  background: $color-bg-soft;
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba($color-gold, 0.045),
+      transparent 35%
+    ),
+    $color-bg-soft;
 
   &__intro {
     max-width: 650px;
@@ -642,7 +904,7 @@
   &__eyebrow {
     color: $color-gold;
     font-size: $font-size-xs;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
   }
 
   h2 {
@@ -650,8 +912,9 @@
 
     margin: $spacing-4 0;
     color: $color-text-light;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: $line-height-tight;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
 
     span {
       color: $color-gold;
@@ -665,6 +928,27 @@
     font-size: $font-size-sm;
     line-height: $line-height-relaxed;
   }
+
+  @include respond-sm {
+    padding: $spacing-16 0;
+
+    &__intro {
+      margin-bottom: $spacing-6;
+    }
+
+    &__eyebrow {
+      font-size: 0.65rem;
+    }
+
+    h2 {
+      font-size: $font-size-4xl;
+      line-height: 1.05;
+    }
+
+    p {
+      font-size: $font-size-xs;
+    }
+  }
 }
 
 /* ==========================================
@@ -674,14 +958,29 @@
 .brand-editorial {
   position: relative;
   overflow: hidden;
-  padding: $spacing-24 0;
+  padding: clamp(4rem, 8vw, 7rem) 0;
   background:
     radial-gradient(
       circle at 80% 50%,
-      rgba(184, 160, 106, 0.07),
-      transparent 35%
+      rgba($color-gold, 0.075),
+      transparent 38%
     ),
     $color-bg-dark;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($color-gold, 0.25),
+      transparent
+    );
+    content: "";
+  }
 
   .home-container {
     @include flex-between;
@@ -700,7 +999,7 @@
   &__eyebrow {
     color: $color-gold;
     font-size: $font-size-xs;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
   }
 
   h2 {
@@ -708,8 +1007,9 @@
 
     margin: $spacing-6 0;
     color: $color-text-light;
-    font-size: clamp(3.5rem, 7vw, 6rem);
-    line-height: 0.98;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
 
     span {
       color: $color-gold;
@@ -750,14 +1050,14 @@
     border: 1px solid $color-border-gold;
     border-radius: $radius-round;
     box-shadow:
-      0 0 0 18px rgba(184, 160, 106, 0.025),
-      0 0 0 38px rgba(184, 160, 106, 0.018);
+      0 0 0 18px rgba($color-gold, 0.025),
+      0 0 0 38px rgba($color-gold, 0.018);
     animation: editorial-orbit 30s linear infinite;
 
     &::before,
     &::after {
       position: absolute;
-      border: 1px solid rgba(184, 160, 106, 0.2);
+      border: 1px solid rgba($color-gold, 0.2);
       border-radius: $radius-round;
       content: "";
     }
@@ -788,9 +1088,26 @@
     letter-spacing: 0.1em;
   }
 
+  @include respond-xl {
+    &__decoration {
+      width: 320px;
+      height: 320px;
+    }
+
+    &__circle {
+      width: 260px;
+      height: 260px;
+    }
+  }
+
   @include respond-md {
     .home-container {
       min-height: auto;
+      gap: $spacing-6;
+    }
+
+    &__content {
+      max-width: 540px;
     }
 
     &__decoration {
@@ -801,6 +1118,18 @@
     &__circle {
       width: 210px;
       height: 210px;
+
+      &::before {
+        inset: 18px;
+      }
+
+      &::after {
+        inset: 42px;
+      }
+    }
+
+    &__year {
+      font-size: $font-size-3xl;
     }
   }
 
@@ -810,10 +1139,29 @@
     .home-container {
       flex-direction: column;
       align-items: flex-start;
+      gap: $spacing-8;
+    }
+
+    &__content {
+      max-width: 100%;
+    }
+
+    &__eyebrow {
+      font-size: 0.65rem;
     }
 
     h2 {
+      margin: $spacing-5 0;
       font-size: $font-size-4xl;
+    }
+
+    p {
+      font-size: $font-size-xs;
+    }
+
+    &__signature {
+      margin-top: $spacing-6;
+      font-size: $font-size-xl;
     }
 
     &__decoration {
@@ -825,6 +1173,18 @@
     &__circle {
       width: 175px;
       height: 175px;
+
+      &::before {
+        inset: 15px;
+      }
+
+      &::after {
+        inset: 35px;
+      }
+    }
+
+    &__line {
+      height: 90%;
     }
 
     &__year {
@@ -837,22 +1197,10 @@
    ANIMATIONS
 ========================================== */
 
-@keyframes hero-background-reveal {
-  from {
-    opacity: 0.4;
-    transform: scale(1.1);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1.035);
-  }
-}
-
 @keyframes hero-content-reveal {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(35px);
   }
 
   to {

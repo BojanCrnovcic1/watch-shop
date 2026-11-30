@@ -152,6 +152,7 @@ export const MOCK_WATCHES: Watch[] = [
         stock: 3,
         images: [
           "/assets/images/watches/hamilton-khaki-murph/main.webp",
+          "/assets/images/watches/hamilton-khaki-murph/side.webp",
           "/assets/images/watches/hamilton-khaki-murph/detail.webp",
         ],
       },
@@ -203,6 +204,7 @@ export const MOCK_WATCHES: Watch[] = [
         images: [
           "/assets/images/watches/longines-hydroconquest/main.webp",
           "/assets/images/watches/longines-hydroconquest/side.webp",
+          "/assets/images/watches/longines-hydroconquest/detail.webp",
         ],
       },
     ],
@@ -251,6 +253,7 @@ export const MOCK_WATCHES: Watch[] = [
         stock: 6,
         images: [
           "/assets/images/watches/orient-bambino/main.webp",
+          "/assets/images/watches/orient-bambino/side.webp",
           "/assets/images/watches/orient-bambino/detail.webp",
         ],
       },
@@ -301,6 +304,7 @@ export const MOCK_WATCHES: Watch[] = [
         stock: 4,
         images: [
           "/assets/images/watches/citizen-tsuyosa/main.webp",
+          "/assets/images/watches/citizen-tsuyosa/side.webp",
           "/assets/images/watches/citizen-tsuyosa/detail.webp",
         ],
       },
@@ -350,6 +354,7 @@ export const MOCK_WATCHES: Watch[] = [
         stock: 3,
         images: [
           "/assets/images/watches/seiko-presage/main.webp",
+          "/assets/images/watches/seiko-presage/side.webp",
           "/assets/images/watches/seiko-presage/detail.webp",
         ],
       },
@@ -399,6 +404,7 @@ export const MOCK_WATCHES: Watch[] = [
         stock: 4,
         images: [
           "/assets/images/watches/tissot-prx-35/main.webp",
+          "/assets/images/watches/tissot-prx-35/side.webp",
           "/assets/images/watches/tissot-prx-35/detail.webp",
         ],
       },

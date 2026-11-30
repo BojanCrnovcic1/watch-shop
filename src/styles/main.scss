@@ -8,6 +8,9 @@
 @use "./components/button";
 @use "./components/intro";
 @use "./components/product-card";
+@use "./components/product";
+@use "./components/cart-drawer";
+@use "./components/cart";
 
 @use "./layout/header";
 @use "./layout/footer";
@@ -15,5 +18,7 @@
 @use "./layout/serach-overlay";
 
 @use "./pages/home-page";
+@use "./pages/product-page";
+@use "./pages/wishlist-page";
 @use "./pages/intro-page";
 @use "./pages/faq-page";

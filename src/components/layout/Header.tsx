@@ -5,6 +5,9 @@ import Logo from "../common/Logo";
 import MobileMenu from "./MobileMenu";
 import SearchOverlay from "./SearchOverlay";
 import { navigationLinks, shopCategories } from "../../data/navigationLinks";
+import { useCart } from "../../hooks/useCart";
+import { useWishlist } from "../../hooks/useWishlist";
+import CartDrawer from "../cart/CartDrawer";
 
 type HeaderIconProps = {
   type: "search" | "wishlist" | "cart" | "menu";
@@ -62,6 +65,10 @@ const Header = () => {
   const [shopOpen, setShopOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
+
+  const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -169,20 +176,32 @@ const Header = () => {
             <Link
               to="/wishlist"
               className="header__action header__action--count"
-              aria-label="Wishlist, 0 items"
+              aria-label={`Wishlist, ${wishlistCount} items`}
             >
               <HeaderIcon type="wishlist" />
-              <span className="header__count">0</span>
+
+              {wishlistCount > 0 && (
+                <span className="header__count">
+                  {wishlistCount > 99 ? "99+" : wishlistCount}
+                </span>
+              )}
             </Link>
 
-            <Link
-              to="/cart"
+            <button
+              type="button"
               className="header__action header__action--count"
-              aria-label="Shopping cart, 0 items"
+              aria-label={`Shopping cart, ${cartCount} items`}
+              aria-expanded={cartOpen}
+              onClick={() => setCartOpen(true)}
             >
               <HeaderIcon type="cart" />
-              <span className="header__count">0</span>
-            </Link>
+
+              {cartCount > 0 && (
+                <span className="header__count">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </header>
@@ -197,6 +216,8 @@ const Header = () => {
       />
 
       <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+
+      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
     </>
   );
 };

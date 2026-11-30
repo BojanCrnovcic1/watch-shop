@@ -1,0 +1,159 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+/* ==========================================
+   PRODUCT PAGE
+========================================== */
+
+.product-page {
+  min-height: 100vh;
+  padding-top: calc($header-height + $spacing-8);
+  background: $color-bg;
+  color: $color-text;
+
+  &__container {
+    @include container;
+  }
+
+  &__back {
+    @include flex(row, flex-start, center, $spacing-3);
+    @include link-hover;
+    @include focus-visible;
+
+    width: fit-content;
+    margin-bottom: $spacing-8;
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+    letter-spacing: 0.13em;
+    text-decoration: none;
+
+    span {
+      color: $color-gold;
+      font-size: $font-size-base;
+      transition: transform $transition-base;
+    }
+
+    &:hover span {
+      transform: translateX(-4px);
+    }
+  }
+
+  &__overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: clamp($spacing-8, 5vw, $spacing-16);
+    padding-bottom: $spacing-20;
+    animation: product-page-reveal 0.7s ease both;
+  }
+
+  &--not-found {
+    @include flex-center;
+
+    min-height: 75vh;
+    padding: $spacing-10 $container-padding;
+  }
+
+  &__not-found {
+    max-width: 550px;
+    text-align: center;
+
+    > span {
+      color: $color-gold;
+      font-size: $font-size-xs;
+      letter-spacing: 0.2em;
+    }
+
+    h1 {
+      @include heading-font;
+
+      margin: $spacing-5 0;
+      color: $color-text-light;
+      font-size: $font-size-4xl;
+    }
+
+    p {
+      margin-bottom: $spacing-8;
+      color: $color-text-muted;
+      font-size: $font-size-sm;
+      line-height: $line-height-relaxed;
+    }
+  }
+
+  &__back-link {
+    @include flex(row, center, center, $spacing-4);
+    @include button-hover;
+    @include focus-visible;
+
+    width: fit-content;
+    margin: 0 auto;
+    padding: $spacing-4 $spacing-6;
+    color: $color-text-light;
+    border: 1px solid $color-border-gold;
+    font-size: $font-size-xs;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+
+    span {
+      color: $color-gold;
+    }
+
+    &:hover {
+      color: $color-text-dark;
+      background: $color-gold;
+    }
+  }
+
+  @include respond-md {
+    padding-top: calc($header-height-mobile + $spacing-6);
+
+    &__overview {
+      grid-template-columns: 1fr;
+      gap: $spacing-8;
+      padding-bottom: $spacing-16;
+    }
+
+    &__container {
+      max-width: 850px;
+    }
+  }
+
+  @include respond-sm {
+    &__back {
+      margin-bottom: $spacing-5;
+    }
+
+    &__overview {
+      gap: $spacing-5;
+    }
+
+    &__not-found {
+      h1 {
+        font-size: $font-size-3xl;
+      }
+    }
+  }
+}
+
+/* ==========================================
+   PAGE ANIMATION
+========================================== */
+
+@keyframes product-page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-page * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

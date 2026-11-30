@@ -10,6 +10,7 @@ import BrandEditorial from "../features/shop/components/BrandEditorial";
 
 import { HERO_INTRO_DATA, MOCK_WATCHES } from "../data/watches";
 import { WATCH_CATEGORIES } from "../data/categories";
+import { useLocation } from "react-router-dom";
 
 const initialFilters: CatalogFilters = {
   category: "sve",
@@ -25,6 +26,9 @@ const HomePage = () => {
   const [filters, setFilters] = useState<CatalogFilters>(initialFilters);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("sve");
+  const location = useLocation();
+
+  const skipHeroAnimation = Boolean(location.state?.skipHeroAnimation);
 
   // Proizvođači se automatski dobijaju iz mock podataka.
   const brands = useMemo(() => {
@@ -147,7 +151,11 @@ const HomePage = () => {
     searchQuery.trim() !== "";
 
   return (
-    <main className="home-page">
+    <main
+      className={`home-page ${
+        skipHeroAnimation ? "home-page--skip-hero-animation" : ""
+      }`}
+    >
       {/* HERO */}
       <section className="home-hero">
         <picture className="home-hero__background">
