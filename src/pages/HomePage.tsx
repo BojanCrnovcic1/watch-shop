@@ -1,8 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { CatalogFilters, CatalogCategoryId } from "../types/shop";
-
-import FeaturedProducts from "../features/shop/components/FeaturedProducts";
 import LimitedModels from "../features/shop/components/LimitedModels";
 import ProductGrid from "../features/shop/components/ProductGrid";
 import CategoryFilter from "../features/shop/components/CategoryFilter";
@@ -10,7 +8,7 @@ import BrandEditorial from "../features/shop/components/BrandEditorial";
 
 import { HERO_INTRO_DATA, MOCK_WATCHES } from "../data/watches";
 import { WATCH_CATEGORIES } from "../data/categories";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const initialFilters: CatalogFilters = {
   category: "sve",
@@ -27,17 +25,50 @@ const HomePage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("sve");
   const location = useLocation();
+  const navigate = useNavigate();
 
   const skipHeroAnimation = Boolean(location.state?.skipHeroAnimation);
+
+  // Čitanje kategorije iz URL-a.
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const categoryFromUrl = params.get("category");
+
+    const isValidCategory = WATCH_CATEGORIES.some(
+      (category) => category.id === categoryFromUrl,
+    );
+
+    setFilters((previous) => ({
+      ...previous,
+      category: isValidCategory
+        ? (categoryFromUrl as CatalogCategoryId)
+        : "sve",
+    }));
+  }, [location.search]);
+
+  // Pozicioniranje na katalog nakon izbora kategorije.
+  useEffect(() => {
+    if (location.hash !== "#catalog") return;
+
+    document.getElementById("catalog")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [location.pathname, location.search, location.hash]);
+
+  // Automatsko pozicioniranje na katalog.
+  useEffect(() => {
+    if (location.hash !== "#catalog") return;
+
+    document.getElementById("catalog")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [location.pathname, location.hash]);
 
   // Proizvođači se automatski dobijaju iz mock podataka.
   const brands = useMemo(() => {
     return [...new Set(MOCK_WATCHES.map((watch) => watch.brand))].sort();
-  }, []);
-
-  // Izdvojeni noviteti.
-  const featuredWatches = useMemo(() => {
-    return MOCK_WATCHES.filter((watch) => watch.isNew).slice(0, 4);
   }, []);
 
   // Limitirani modeli.
@@ -127,19 +158,24 @@ const HomePage = () => {
   }, [filters, selectedBrand, searchQuery]);
 
   const updateCategory = (category: CatalogCategoryId) => {
-    setFilters((previous) => ({
-      ...previous,
-      category,
-      onlyLimited: false,
-    }));
+    navigate({
+      pathname: "/shop",
+      search: `?category=${encodeURIComponent(category)}`,
+      hash: "#catalog",
+    });
   };
 
   const resetFilters = () => {
     setFilters(initialFilters);
     setSelectedBrand("sve");
     setSearchQuery("");
-  };
 
+    navigate({
+      pathname: "/shop",
+      search: "?category=sve",
+      hash: "#catalog",
+    });
+  };
   const hasActiveFilters =
     filters.category !== "sve" ||
     filters.onlyAvailable ||
@@ -198,10 +234,6 @@ const HomePage = () => {
           <span>SCROLL TO DISCOVER</span>
         </div>
       </section>
-
-      {/* FEATURED PRODUCTS */}
-      <FeaturedProducts watches={featuredWatches} />
-
       {/* MAIN CATALOG */}
       <section className="catalog-section" id="catalog">
         <div className="home-container">
